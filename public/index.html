@@ -3,60 +3,45 @@
 <head>
 <meta charset="utf-8">
 <title>อิ่มทัน</title>
-<meta name="claude:search" content="Thai web app for booking a pickup slot at a university canteen so lunch is ready before class. Students pick a class time, a dish and a 10-minute slot; shops work through an order board; the canteen manager sees a heatmap of busy slots. Egg-yolk yellow with drawn Thai dishes, on sample data. Also known as a canteen queue or food pre-order demo, SA/BA portfolio project.">
+<meta name="description" content="จองรอบรับอาหารในโรงอาหารล่วงหน้า กินทันเข้าเรียน">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#student"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path d="M20 3c9 0 17 6 17 15 0 10-7 19-18 19S3 30 3 20 10 3 20 3z" fill="#fff"/><circle cx="21" cy="19" r="9" fill="#f59a0c"/><path d="M21 13v6l4 3" fill="none" stroke="#2a1512" stroke-width="2.6" stroke-linecap="round"/></svg>อิ่มทัน</a>
-  <nav aria-label="มุมมอง"><a href="#student">นักศึกษา</a><a href="#shop">ร้านค้า</a><a href="#canteen">ผู้ดูแล</a><a href="#about">เกี่ยวกับโปรเจ็ค</a></nav>
-  <div class="clock"><span><b id="now"></b> <span id="simText">เวลาจำลอง</span></span><button id="tick" type="button">เดินหน้า 10 นาที</button></div>
+  <a class="brand" href="#home"><img src="icon.svg" width="36" height="36" alt="">อิ่มทัน</a>
+  <nav id="nav" aria-label="เมนูหลัก"></nav>
+  <div class="tools"><button type="button" data-sound="music">เพลง</button><button type="button" data-sound="sound">เสียงเตือน</button><button type="button" data-logout hidden>ออกจากระบบ</button></div>
 </header>
 <main id="main" tabindex="-1"><p class="wait">กำลังโหลดข้อมูล</p></main>
 
 <template id="about">
   <section class="band egg"><div class="wrap">
     <h1>พักเที่ยงมีชั่วโมงเดียว แต่ทุกคนหิวพร้อมกัน</h1>
-    <p class="lead">อิ่มทันไม่ได้แค่ให้สั่งล่วงหน้า แต่จำกัดจำนวนจานต่อรอบตามกำลังทำจริงของร้าน นักศึกษาจึงรู้ก่อนสั่งว่าจะได้กินทันเรียนหรือไม่</p>
+    <p class="lead">อิ่มทันจำกัดจำนวนจานต่อรอบตามกำลังทำจริงของร้าน นักศึกษาจึงรู้ก่อนสั่งว่าจะได้กินทันเรียนหรือไม่</p>
     <ol class="path">
-      <li><b>นักศึกษา</b>บอกเวลาเรียน เลือกร้านและรอบรับ</li>
-      <li><b>ร้านค้า</b>ทำตามรอบ แจ้งเมื่อพร้อมรับ</li>
-      <li><b>ผู้ดูแล</b>ดูรอบที่แน่น แล้วปรับกำลังทำของร้าน</li>
+      <li><b>เลือก</b>นักศึกษาบอกเวลาเรียน เลือกร้าน เมนู และรอบรับ</li>
+      <li><b>ทำ</b>ร้านทำตามรอบ แล้วกดแจ้งเมื่อพร้อมรับ</li>
+      <li><b>รับ</b>ไปรับที่หน้าร้านตามเลขคิว จ่ายเงินที่ร้าน</li>
     </ol>
   </div></section>
   <section class="band"><div class="wrap two">
-    <div><h2>สมมติฐานที่ต้องไปถามจริง</h2>
-      <p>โจทย์ตั้งจากสถานการณ์จำลอง ยังไม่ได้สัมภาษณ์ผู้ใช้จริง ในไฟล์โปรเจ็คมีแบบสัมภาษณ์สำหรับนักศึกษา ร้านค้า และผู้ดูแล เพื่อยืนยันหรือแก้ข้อเหล่านี้</p>
-      <ul class="list"><li>นักศึกษายอมเลือกรอบรับ ถ้ารู้ว่าจะทันเรียน</li><li>ร้านบอกได้ว่าทำกี่จานใน 10 นาที</li><li>คนส่วนหนึ่งยอมเปลี่ยนร้านหรือขยับเวลา เมื่อเห็นว่ารอบเต็ม</li><li>ร้านกดเปลี่ยนสถานะได้ทันในช่วงที่ยุ่ง</li></ul></div>
     <div><h2>กฎที่ทำให้คิวไม่ล้น</h2>
-      <ul class="list"><li><b>นับเป็นจาน</b> แต่ละรอบรับได้ไม่เกินกำลังทำของร้าน (BR-05)</li><li><b>เผื่อเวลาเตรียม</b> จองรอบที่ร้านทำไม่ทันไม่ได้ (BR-03)</li><li><b>ถือได้ 3 ออเดอร์</b> กันการจองทิ้งไว้หลายร้าน (BR-04)</li><li><b>ยกเลิกก่อนร้านเริ่มทำ</b> ที่ว่างกลับมาให้คนอื่นทันที (BR-08)</li></ul></div>
-  </div></section>
-  <section class="band tint"><div class="wrap two">
-    <div><h2>โครงสร้างข้อมูลหลัก</h2>
-      <dl class="er"><dt>Shops</dt><dd>ร้าน กำลังทำต่อรอบ และเวลาเตรียม</dd><dt>Menus</dt><dd>เมนู ราคา และสถานะหมด</dd><dt>Students</dt><dd>ผู้สั่งอาหาร</dd><dt>Orders</dt><dd>เลขคิว รอบรับ และสถานะล่าสุด</dd><dt>OrderItems</dt><dd>เมนูในออเดอร์ พร้อมราคา ณ ตอนสั่ง</dd><dt>OrderEvents</dt><dd>เวลาที่เปลี่ยนแต่ละสถานะ ใช้วัดว่าร้านทำทันหรือไม่</dd></dl></div>
-    <div><h2>จานที่จองแล้วในแต่ละรอบ</h2>
-      <p>View นี้ใช้ทั้งตรวจว่ารอบเต็มหรือยัง และทำตารางความแน่นของผู้ดูแล</p>
-<pre tabindex="0"><code>SELECT   ServiceDate, ShopId, SlotStart,
-         SUM(Dishes) AS Booked,
-         COUNT(*)    AS Orders
-FROM     dbo.Orders
-WHERE    Status &lt;&gt; 'CANCELLED'
-GROUP BY ServiceDate, ShopId, SlotStart;</code></pre></div>
-  </div></section>
-  <section class="band"><div class="wrap two">
-    <div><h2>ทดสอบอย่างไร</h2><p>หน้านี้เป็นเดโมที่เก็บข้อมูลไว้ในเบราว์เซอร์ของคุณ โปรเจ็คเต็มใช้ Node.js กับ SQL Server การทดสอบอัตโนมัติรันขั้นตอนชุดเดียวกันทั้งสองแบบและเทียบข้อมูลทุกขั้น รวมถึงกรณี 12 คนแย่ง 5 จานสุดท้ายพร้อมกัน</p></div>
-    <div><h2>ยังไม่รวมในรุ่นนี้</h2><p>การเข้าสู่ระบบจริง การจ่ายเงินออนไลน์ (จ่ายที่ร้านตอนรับ) และการแจ้งเตือนเข้ามือถือ การสลับมุมมองใช้สาธิตสิทธิ์ของแต่ละบทบาทเท่านั้น</p></div>
+      <ul class="list"><li><b>นับเป็นจาน</b> แต่ละรอบรับได้ไม่เกินกำลังทำของร้าน</li><li><b>เผื่อเวลาเตรียม</b> จองรอบที่ร้านทำไม่ทันไม่ได้</li><li><b>ถือได้ 3 ออเดอร์</b> กันการจองทิ้งไว้หลายร้าน</li><li><b>ยกเลิกก่อนร้านเริ่มทำ</b> ที่ว่างกลับมาให้คนอื่นทันที</li></ul></div>
+    <div><h2>เวลาให้บริการ</h2>
+      <p>รอบรับอาหารมีทุก 10 นาที ตั้งแต่ 10:30 ถึง 13:50 หลังรอบสุดท้ายจะเป็นการจองของวันถัดไป</p>
+      <h2 style="margin-top:28px">ข้อมูลของคุณ</h2>
+      <p>ร้านเห็นชื่อของคุณเฉพาะในออเดอร์ที่สั่งกับร้านนั้น รหัสผ่านถูกเข้ารหัสก่อนบันทึก</p></div>
   </div></section>
 </template>
 
 <dialog id="panel" aria-labelledby="panelTitle"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer><span id="mode"></span><button id="reset" type="button" class="link">เริ่มข้อมูลตัวอย่างใหม่</button></footer>
 <script src="shared.js"></script>
-<script src="engine.js"></script>
 <script src="dishes.js"></script>
+<script src="audio.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

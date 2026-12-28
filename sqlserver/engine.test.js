@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const Engine = require('../public/engine.js');
-const S = require('../public/shared.js');
+const Engine = require('./engine.js');
+const S = require('./shared.js');
 const { scenarios, load } = require('./scenarios.js');
 
 const engine = Engine.create();

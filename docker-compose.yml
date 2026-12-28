@@ -1,20 +1,16 @@
-# ใช้บนเครื่องตัวเองเท่านั้น: รหัสผ่านนี้เป็นค่าสำหรับทดลอง
 services:
-  db:
+  app:
+    build: .
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: ["data:/app/data"]
+  # ใช้ทดสอบงาน SQL Server เท่านั้น: docker compose --profile sqlserver up -d sqlserver
+  sqlserver:
+    profiles: [sqlserver]
     image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
       MSSQL_SA_PASSWORD: ${DB_PASSWORD:-Local_Dev_2026!}
-    volumes: ["dbdata:/var/opt/mssql"]
-  app:
-    build: .
-    depends_on: [db]
-    environment:
-      DB_SERVER: db
-      DB_USER: sa
-      DB_PASSWORD: ${DB_PASSWORD:-Local_Dev_2026!}
-      HOST: 0.0.0.0
-    ports: ["127.0.0.1:3000:3000"]
+    ports: ["127.0.0.1:1433:1433"]
 volumes:
-  dbdata:
+  data:

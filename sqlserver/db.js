@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const sql = require('mssql');
-const Shared = require('../public/shared.js');
+const Shared = require('./shared.js');
 
 const envFile = path.join(__dirname, '..', '.env');
 if (fs.existsSync(envFile)) process.loadEnvFile(envFile);

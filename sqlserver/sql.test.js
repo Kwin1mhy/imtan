@@ -5,9 +5,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const Engine = require('../public/engine.js');
-const db = require('../server/db.js');
-const app = require('../server/index.js');
+const Engine = require('./engine.js');
+const db = require('./db.js');
+const app = require('./api.js');
 const { scenarios, load } = require('./scenarios.js');
 
 let engine, server, base;
